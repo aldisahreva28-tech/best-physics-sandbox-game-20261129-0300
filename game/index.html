@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleforge — a physics sandbox</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #141c26;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #f4f1e6;
+  }
+  #wrap {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 10px 0 20px;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+    background: #7ec3ee;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+    cursor: crosshair;
+  }
+  #bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  #bar .label { color: #b9c4cf; font-size: 13px; margin-right: 2px; }
+  button {
+    background: #2c3e55;
+    color: #f4f1e6;
+    border: 1px solid #46586c;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #3a5068; border-color: #ffb02e; }
+  button.primary { background: #8a6118; border-color: #ffb02e; }
+  #hint {
+    margin-top: 8px;
+    color: #b9c4cf;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  #hint b { color: #f4f1e6; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="bar">
+    <span class="label">Challenges:</span>
+    <button data-challenge="bridge">🌉 Bridge the Gap <span style="opacity:.6">(B)</span></button>
+    <button data-challenge="tower">🏰 Tower Takedown <span style="opacity:.6">(K)</span></button>
+    <button data-challenge="launch">🚀 Launch the Crate <span style="opacity:.6">(L)</span></button>
+    <button data-freeplay>🧪 Free Play <span style="opacity:.6">(F)</span></button>
+    <button data-reset>↺ Reset challenge</button>
+  </div>
+  <div id="hint">
+    <b>Tumbleforge</b> — build with planks, beams, balls, wheels, ropes and powder kegs, then watch the physics play out.
+    Click a toolbar tool (keys <b>1–8</b>), click to place, <b>R</b> rotates, drag to aim a plank.
+    <b>G</b> grabs and flings parts, <b>X</b> demolishes, <b>Space</b> pauses, <b>V</b> flips gravity, <b>W</b> blows wind, <b>H</b> help.
+    Runs fully offline — no network, no files beyond this folder.
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
